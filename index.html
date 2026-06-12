@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glam Beauty Studio | Austin Nails & Wax</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7F2;
+    --ink:#241F1C;
+    --gold:#C9A24B;
+    --gold-deep:#9A7A2E;
+    --rose:#E0577E;
+    --line:#E7DECF;
+    --max:1140px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Jost',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    letter-spacing:.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+
+  /* ===== Header ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    background:rgba(251,247,242,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    z-index:100;
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:var(--max);margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{
+    width:42px;height:42px;border-radius:50%;
+    background:conic-gradient(from 180deg, var(--rose), var(--gold), var(--rose));
+    display:flex;align-items:center;justify-content:center;
+    padding:3px;
+  }
+  .brand-mark span{
+    width:100%;height:100%;border-radius:50%;
+    background:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;
+    color:var(--gold);font-weight:600;font-size:18px;
+  }
+  .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;letter-spacing:.04em;}
+  .brand-name small{display:block;font-family:'Jost',sans-serif;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:500;}
+  nav.links{display:flex;gap:32px;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;}
+  nav.links a{position:relative;padding-bottom:4px;transition:color .25s;}
+  nav.links a:hover{color:var(--rose);}
+  .nav-cta{
+    background:var(--ink);color:var(--cream);
+    padding:11px 24px;border-radius:2px;
+    font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+    transition:background .25s;
+  }
+  .nav-cta:hover{background:var(--rose);}
+  .menu-toggle{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--ink);}
+
+  @media (max-width:860px){
+    nav.links{position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;gap:0;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .3s ease;}
+    nav.links.open{max-height:320px;}
+    nav.links a{padding:16px 28px;border-top:1px solid var(--line);}
+    .nav-cta{display:none;}
+    .menu-toggle{display:block;}
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    padding:170px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-180px;right:-180px;
+    width:480px;height:480px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(224,87,126,.16), transparent 70%);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;
+  }
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold-deep);margin-bottom:18px;font-weight:500;
+  }
+  .hero h1{font-size:clamp(2.6rem, 5.4vw, 4.6rem);line-height:1.05;}
+  .hero h1 em{font-style:italic;color:var(--rose);}
+  .hero p.lead{margin:24px 0 34px;font-size:1.05rem;max-width:480px;color:#5b5249;}
+  .btn-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 30px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    border-radius:2px;border:1px solid var(--ink);transition:all .25s;
+  }
+  .btn-solid{background:var(--ink);color:var(--cream);}
+  .btn-solid:hover{background:var(--rose);border-color:var(--rose);}
+  .btn-outline{background:transparent;color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--cream);}
+
+  .hero-visual{
+    position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;
+    background:linear-gradient(135deg,#2c2622,#1a1612);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-visual .ring{
+    width:64%;aspect-ratio:1;border-radius:50%;
+    border:1px solid rgba(201,162,75,.5);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .hero-visual .ring::before{
+    content:"";position:absolute;inset:14px;border-radius:50%;
+    border:1px solid rgba(224,87,126,.35);
+  }
+  .hero-visual .logo-big{
+    font-family:'Cormorant Garamond',serif;color:var(--gold);
+    text-align:center;
+  }
+  .hero-visual .logo-big .gb{font-size:3.4rem;font-weight:600;letter-spacing:.05em;line-height:1;}
+  .hero-visual .logo-big .sub{font-size:.7rem;letter-spacing:.4em;color:var(--cream);margin-top:10px;text-transform:uppercase;}
+  .hero-visual .deco-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--rose);}
+  .hero-visual .deco-dot:nth-child(2){top:14%;left:18%;}
+  .hero-visual .deco-dot:nth-child(3){bottom:18%;right:14%;background:var(--gold);}
+
+  @media (max-width:860px){
+    .hero{padding:140px 0 60px;}
+    .hero-grid{grid-template-columns:1fr;gap:40px;}
+    .hero-visual{aspect-ratio:5/4;}
+  }
+
+  /* ===== Section shared ===== */
+  section{padding:90px 0;}
+  .section-head{margin-bottom:50px;max-width:640px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(2rem,4vw,3rem);}
+  .section-head p{color:#5b5249;margin-top:14px;font-size:.98rem;}
+
+  /* ===== About strip ===== */
+  .about{background:var(--ink);color:var(--cream);}
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .about .eyebrow{color:var(--gold);}
+  .about h2{font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--cream);}
+  .about p{margin-top:18px;color:#cdc4ba;font-size:.98rem;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .stat{border-left:1px solid rgba(201,162,75,.4);padding-left:18px;}
+  .stat .num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold);font-weight:600;}
+  .stat .label{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:#cdc4ba;margin-top:4px;}
+  @media (max-width:860px){.about .wrap{grid-template-columns:1fr;gap:36px;}}
+
+  /* ===== Services ===== */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  }
+  .service-card{
+    border:1px solid var(--line);border-radius:4px;
+    padding:34px 30px;background:#fff;
+    transition:transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .service-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px -24px rgba(36,31,28,.35);
+    border-color:var(--gold);
+  }
+  .service-card .icon{
+    width:48px;height:48px;border-radius:50%;
+    background:linear-gradient(135deg,var(--rose),var(--gold));
+    margin-bottom:22px;display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;color:#fff;font-size:1.3rem;font-weight:600;
+  }
+  .service-card h3{font-size:1.35rem;margin-bottom:8px;}
+  .service-card p{color:#7a7167;font-size:.92rem;margin-bottom:20px;}
+  .price-list{border-top:1px solid var(--line);padding-top:14px;}
+  .price-row{display:flex;justify-content:space-between;font-size:.88rem;padding:6px 0;}
+  .price-row .name{color:#5b5249;}
+  .price-row .price{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--gold-deep);font-size:1.05rem;}
+  .price-note{font-size:.74rem;color:#a89e92;margin-top:14px;font-style:italic;}
+
+  @media (max-width:980px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:640px){.services-grid{grid-template-columns:1fr;}}
+
+  /* ===== Team ===== */
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .team-card{text-align:center;}
+  .team-photo{
+    aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#efe6d8,#ddd0bb);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+    font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold-deep);font-weight:600;
+    width:140px;
+  }
+  .team-card h4{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;}
+  .team-card span{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
+  @media (max-width:860px){.team-grid{grid-template-columns:repeat(2,1fr);gap:36px;}}
+
+  /* ===== Booking ===== */
+  .booking{
+    background:linear-gradient(135deg,#2c2622,#1d1814);
+    color:var(--cream);position:relative;overflow:hidden;
+  }
+  .booking::after{
+    content:"";position:absolute;bottom:-160px;left:-160px;width:420px;height:420px;
+    border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.14),transparent 70%);
+  }
+  .booking .wrap{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1;
+  }
+  .booking h2{color:var(--cream);font-size:clamp(2rem,4vw,3rem);}
+  .booking .eyebrow{color:var(--gold);}
+  .booking p{color:#cdc4ba;margin-top:16px;max-width:440px;}
+  .booking-card{
+    background:rgba(255,255,255,.04);border:1px solid rgba(201,162,75,.3);
+    border-radius:6px;padding:40px;
+  }
+  .booking-card h3{font-size:1.5rem;margin-bottom:8px;color:var(--gold);}
+  .booking-card p{color:#cdc4ba;font-size:.92rem;margin-bottom:26px;}
+  .booking-detail{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px;font-size:.92rem;color:#e6dfd5;}
+  .booking-detail strong{display:block;color:var(--cream);font-weight:500;}
+  .booking-detail span{color:#a89e92;font-size:.84rem;}
+  .btn-whatsapp{
+    width:100%;justify-content:center;background:var(--rose);border-color:var(--rose);color:#fff;margin-top:10px;
+  }
+  .btn-whatsapp:hover{background:var(--gold);border-color:var(--gold);}
+  @media (max-width:860px){.booking .wrap{grid-template-columns:1fr;gap:40px;}}
+
+  /* ===== Location ===== */
+  .location .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  .info-list{display:flex;flex-direction:column;gap:22px;margin-top:8px;}
+  .info-item{display:flex;gap:16px;}
+  .info-item .ic{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-family:'Cormorant Garamond',serif;color:var(--gold-deep);font-weight:600;
+  }
+  .info-item h4{font-size:1.05rem;margin-bottom:4px;font-family:'Jost',sans-serif;font-weight:500;}
+  .info-item p{color:#7a7167;font-size:.92rem;}
+  .map-frame{
+    width:100%;height:100%;min-height:340px;border-radius:6px;border:1px solid var(--line);overflow:hidden;
+  }
+  .map-frame iframe{width:100%;height:100%;border:0;display:block;min-height:340px;}
+  @media (max-width:860px){.location .wrap{grid-template-columns:1fr;gap:40px;}}
+
+  /* ===== Footer ===== */
+  footer{background:var(--ink);color:#cdc4ba;padding:50px 0 30px;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+  footer .brand-name{color:var(--cream);}
+  footer .brand-name small{color:var(--gold);}
+  .footer-links{display:flex;gap:24px;font-size:.85rem;}
+  .footer-bottom{
+    text-align:center;font-size:.78rem;color:#7a7167;margin-top:36px;
+    border-top:1px solid rgba(255,255,255,.06);padding-top:24px;
+  }
+  .social-pill{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);
+    border-radius:30px;padding:8px 18px;font-size:.8rem;letter-spacing:.06em;
+    color:var(--gold);transition:all .25s;
+  }
+  .social-pill:hover{background:var(--gold);color:var(--ink);}
+
+  /* Reveal animation */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="brand">
+      <div class="brand-mark"><span>GB</span></div>
+      <div class="brand-name">Glam Beauty Studio<small>Austin Nails &amp; Wax</small></div>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#team">Team</a>
+      <a href="#location">Location</a>
+    </nav>
+    <a href="#booking" class="nav-cta">Book Now</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <div class="eyebrow">Austin, Texas &mdash; Nails · Wax · Lashes · Brow</div>
+      <h1>Polished hands,<br><em>glamorous</em> you.</h1>
+      <p class="lead">A clean, welcoming studio on West Parmer Lane where every set, soak, and brow is shaped with care. Walk in for a touch-up, leave with a whole new glow.</p>
+      <div class="btn-row">
+        <a href="#booking" class="btn btn-solid">Book an Appointment</a>
+        <a href="#services" class="btn btn-outline">View Services &amp; Prices</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal in">
+      <span class="deco-dot"></span>
+      <span class="deco-dot"></span>
+      <div class="ring">
+        <div class="logo-big">
+          <div class="gb">GB</div>
+          <div class="sub">Glam Beauty</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Our Studio</div>
+      <h2>A salon that feels like a soft exhale.</h2>
+      <p>Glam Beauty Studio is Austin's go-to for nail artistry, waxing, and brow shaping &mdash; built around a calm, immaculate space and technicians who actually listen. No overpowering chemical smell, no rush. Just careful work and colors you'll want to show off.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="num">10K+</div><div class="label">Community Following</div></div>
+      <div class="stat"><div class="num">439</div><div class="label">Looks Shared</div></div>
+      <div class="stat"><div class="num">6</div><div class="label">Days Open Weekly</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Menu</div>
+      <h2>Services &amp; Pricing</h2>
+      <p>A snapshot of our most-loved services. Full pricing, add-ons, and seasonal sets are shared in-studio and on our Instagram highlights &mdash; ask your technician for the current list.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="icon">N</div>
+        <h3>Nails</h3>
+        <p>Gel-X, acrylic sets, dip powder, and classic manicures &amp; pedicures with custom nail art.</p>
+        <div class="price-list">
+          <div class="price-row"><span class="name">Classic Manicure</span><span class="price">$30</span></div>
+          <div class="price-row"><span class="name">Gel Manicure</span><span class="price">$40</span></div>
+          <div class="price-row"><span class="name">Classic Pedicure</span><span class="price">$40</span></div>
+          <div class="price-row"><span class="name">Full Set (Gel-X)</span><span class="price">From $65</span></div>
+          <div class="price-row"><span class="name">Custom Nail Art</span><span class="price">From $5/nail</span></div>
+        </div>
+        <div class="price-note">Sample pricing &mdash; confirm current rates in studio.</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="icon">W</div>
+        <h3>Waxing</h3>
+        <p>Fast, gentle waxing for face and body using premium hard wax for sensitive skin.</p>
+        <div class="price-list">
+          <div class="price-row"><span class="name">Eyebrow Wax</span><span class="price">$15</span></div>
+          <div class="price-row"><span class="name">Upper Lip</span><span class="price">$8</span></div>
+          <div class="price-row"><span class="name">Full Face</span><span class="price">$40</span></div>
+          <div class="price-row"><span class="name">Underarm</span><span class="price">$20</span></div>
+          <div class="price-row"><span class="name">Full Leg</span><span class="price">$55</span></div>
+        </div>
+        <div class="price-note">Sample pricing &mdash; confirm current rates in studio.</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="icon">L</div>
+        <h3>Lashes &amp; Brow</h3>
+        <p>Lash lifts, tints, and brow shaping that frame your features &mdash; subtle or bold, your call.</p>
+        <div class="price-list">
+          <div class="price-row"><span class="name">Brow Shaping &amp; Tint</span><span class="price">$25</span></div>
+          <div class="price-row"><span class="name">Lash Lift</span><span class="price">$60</span></div>
+          <div class="price-row"><span class="name">Lash Tint</span><span class="price">$25</span></div>
+          <div class="price-row"><span class="name">Brow Lamination</span><span class="price">$45</span></div>
+        </div>
+        <div class="price-note">Sample pricing &mdash; confirm current rates in studio.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="team" style="background:#F4EEE3;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Nuestro Equipo</div>
+      <h2>Meet the Team</h2>
+      <p>The hands behind every set &mdash; warm, skilled, and always happy to talk color, shape, and inspo.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-photo">A</div>
+        <h4>Adri</h4>
+        <span>Founder &amp; Nail Artist</span>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo">AG</div>
+        <h4>Ana Gabriela</h4>
+        <span>Nail Technician</span>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo">V</div>
+        <h4>Valeria Vargas</h4>
+        <span>Nail Technician</span>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo">GB</div>
+        <h4>The Studio</h4>
+        <span>Lash &amp; Brow Bar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Reserve Your Spot</div>
+      <h2>Booking made simple.</h2>
+      <p>Tap the button to message us on WhatsApp with your preferred service, date, and time. We'll confirm your appointment right away &mdash; no app downloads, no waiting on hold.</p>
+    </div>
+    <div class="booking-card reveal">
+      <h3>Book via WhatsApp</h3>
+      <p>Fastest way to grab your slot. Tell us the service you'd like and we'll find a time that works.</p>
+
+      <div class="booking-detail">
+        <strong>Hours</strong>
+        <span>Monday &ndash; Saturday, 9:00 AM &ndash; 5:00 PM</span>
+      </div>
+      <div class="booking-detail">
+        <strong>Phone</strong>
+        <span>512-740-5283 / 754-304-5837</span>
+      </div>
+      <div class="booking-detail">
+        <strong>Location</strong>
+        <span>4005 W Parmer Ln, Unit B, Austin, TX 78727</span>
+      </div>
+
+      <a href="https://wa.me/message/MH5LSARYLOZAI1" target="_blank" rel="noopener" class="btn btn-solid btn-whatsapp">Message Us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="location">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Find Us</div>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:30px;">Visit the Studio</h2>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="ic">@</div>
+          <div>
+            <h4>Address</h4>
+            <p>4005 W Parmer Ln, Unit B, Austin, TX 78727</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="ic">#</div>
+          <div>
+            <h4>Phone</h4>
+            <p>512-740-5283 &nbsp;/&nbsp; 754-304-5837</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="ic">+</div>
+          <div>
+            <h4>Hours</h4>
+            <p>Monday &ndash; Saturday, 9:00 AM &ndash; 5:00 PM (Sunday closed)</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="ic">~</div>
+          <div>
+            <h4>Follow Us</h4>
+            <p><a href="https://www.instagram.com/glam_beautytx/" target="_blank" rel="noopener" class="social-pill">@glam_beautytx on Instagram</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-frame reveal">
+      <iframe loading="lazy" src="https://maps.google.com/maps?q=4005+W+Parmer+Ln+Unit+B+Austin+TX+78727&t=&z=14&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark"><span>GB</span></div>
+      <div class="brand-name">Glam Beauty Studio<small>Austin Nails &amp; Wax</small></div>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#booking">Booking</a>
+      <a href="#location">Location</a>
+      <a href="https://www.instagram.com/glam_beautytx/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom wrap">
+    &copy; 2026 Glam Beauty Studio &mdash; 4005 W Parmer Ln, Unit B, Austin, TX 78727
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
